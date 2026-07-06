@@ -1,0 +1,641 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="9/4/2024 4:25:19 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DOITI-IP01"
+  DTS:CreatorName="XALAPA\rauldiaz"
+  DTS:DTSID="{D3453F30-5999-43FF-A997-B98F6FF94347}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.5467.0"
+  DTS:LocaleID="2058"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{AD7E60FF-1EF7-4DFE-9801-C0E56AE2977D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[InformaciónDependenciasLongLat]"
+      DTS:CreationName="EXCEL"
+      DTS:DTSID="{1c698479-1cff-4bb8-b4f3-70706d7d2278}"
+      DTS:ObjectName="InformaciónDependenciasLongLat">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="0"
+          DTS:ConnectRetryInterval="0"
+          DTS:ConnectionString="Provider=Microsoft.Jet.OLEDB.4.0;Data Source=C:\Users\luiscortes02\Desktop\archivos_SIGE\20251204_DWSIGE_UBICACION.xls;Extended Properties=&quot;EXCEL 8.0;HDR=YES&quot;;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Data Flow Task 3_2"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{fb8f9b59-8042-4a11-b877-6a7d9399aa83}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Data Flow Task 3_2"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Data Flow Task 3_2\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task 3_2\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task 3_2\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Data Flow Task 3_2\Data Conversion.Inputs[Data Conversion Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Data Flow Task 3_2\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Data Flow Task 3_2\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 3_2\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 3_2\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task 3_2\Excel Source"
+              componentClassID="Microsoft.ExcelSource"
+              contactInfo="Excel Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Excel Source"
+              name="Excel Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">'Diciembre 2025$'</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.String"
+                  description="The mapping from parameters in the SQL command to variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task 3_2\Excel Source.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[InformaciónDependenciasLongLat]"
+                  connectionManagerRefId="Package.ConnectionManagers[InformaciónDependenciasLongLat]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output]"
+                  name="Excel Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Clave administrativa]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].ExternalColumns[Clave administrativa]"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Clave administrativa]"
+                      name="Clave administrativa"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Nombre]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].ExternalColumns[Nombre]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Nombre]"
+                      name="Nombre"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Región]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].ExternalColumns[Región]"
+                      length="255"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Región]"
+                      name="Región"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Latitud]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].ExternalColumns[Latitud]"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Latitud]"
+                      name="Latitud"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Longitud]"
+                      dataType="r8"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].ExternalColumns[Longitud]"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Longitud]"
+                      name="Longitud"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].ExternalColumns[Clave administrativa]"
+                      dataType="wstr"
+                      length="255"
+                      name="Clave administrativa" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nombre" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].ExternalColumns[Región]"
+                      dataType="wstr"
+                      length="255"
+                      name="Región" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].ExternalColumns[Latitud]"
+                      dataType="r8"
+                      name="Latitud" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].ExternalColumns[Longitud]"
+                      dataType="r8"
+                      name="Longitud" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output]"
+                  isErrorOut="true"
+                  name="Excel Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[Clave administrativa]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[Clave administrativa]"
+                      name="Clave administrativa" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[Nombre]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[Nombre]"
+                      name="Nombre" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[Región]"
+                      dataType="wstr"
+                      length="255"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[Región]"
+                      name="Región" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[Latitud]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[Latitud]"
+                      name="Latitud" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[Longitud]"
+                      dataType="r8"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[Longitud]"
+                      name="Longitud" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Data Flow Task 3_2\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[GWIDEPUBICA]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Data Flow Task 3_2\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{1059AC45-20D3-49BE-AC28-13A15D60A430}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[DOITI-IP01.CargaETL]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Región]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Región"
+                      externalMetadataColumnId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Región]"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Región]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Latitud]"
+                      cachedDataType="r8"
+                      cachedName="Latitud"
+                      externalMetadataColumnId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Latitud]"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Latitud]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Longitud]"
+                      cachedDataType="r8"
+                      cachedName="Longitud"
+                      externalMetadataColumnId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Longitud]"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Longitud]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Clave administrativa]"
+                      cachedDataType="r8"
+                      cachedName="Clave administrativa"
+                      externalMetadataColumnId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Clave administrativa]"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Clave administrativa]" />
+                    <inputColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Nombre]"
+                      cachedDataType="wstr"
+                      cachedLength="255"
+                      cachedName="Nombre"
+                      externalMetadataColumnId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      lineageId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output].Columns[Nombre]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Región]"
+                      dataType="wstr"
+                      length="255"
+                      name="Región" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Latitud]"
+                      dataType="r8"
+                      name="Latitud" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Longitud]"
+                      dataType="r8"
+                      name="Longitud" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Clave administrativa]"
+                      dataType="r8"
+                      name="Clave administrativa" />
+                    <externalMetadataColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[Nombre]"
+                      dataType="wstr"
+                      length="255"
+                      name="Nombre" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Data Flow Task 3_2\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 3_2\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Data Flow Task 3_2\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Data Flow Task 3_2\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Data Flow Task 3_2.Paths[Data Conversion Output]"
+              endId="Package\Data Flow Task 3_2\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Data Flow Task 3_2\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Data Flow Task 3_2.Paths[Excel Source Output]"
+              endId="Package\Data Flow Task 3_2\Data Conversion.Inputs[Data Conversion Input]"
+              name="Excel Source Output"
+              startId="Package\Data Flow Task 3_2\Excel Source.Outputs[Excel Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tarea Ejecutar SQL 3_3"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{5b65db50-4e38-4bdb-9795-df2c1c709b3d}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tarea Ejecutar SQL 3_3"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2022; © 2022 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1059AC45-20D3-49BE-AC28-13A15D60A430}"
+          SQLTask:SqlStatementSource="UPDATE D&#xA;  SET D.dLongitud=I.Longitud,&#xA;  D.dLatitud=I.Latitud&#xA;  FROM AWVDEPEND_DHS D &#xA;  INNER JOIN GWIDEPUBICA I ON D.sDepend=RTRIM(LTRIM(I.[Clave administrativa]))" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint 1 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{3c4106aa-678b-4fa2-b21d-60179c7de3d7}"
+      DTS:From="Package\Data Flow Task 3_2"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint 1 1"
+      DTS:To="Package\Tarea Ejecutar SQL 3_3" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
+<!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
+<!--El paquete podrá cargarse normalmente, pero se perderá la información de diseño anterior y el diseñador reorganizará los elementos automáticamente en la superficie de diseño.-->
+<Objects
+  Version="8">
+  <!--Cada uno de los nodos siguientes contiene propiedades que no afectan al comportamiento en tiempo de ejecución.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="176,42"
+          Id="Package\Data Flow Task 3_2"
+          TopLeft="108,122.749999999999" />
+        <NodeLayout
+          Size="197,42"
+          Id="Package\Tarea Ejecutar SQL 3_3"
+          TopLeft="124.75,319.499999999999" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint 1 1]"
+          TopLeft="223.625,164.749999999999">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,154.75"
+              Start="0,0"
+              End="0,147.25">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,147.25" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <AnnotationLayout
+          Text="---INFORMACIÓN DEPENDENCIAS LONGITUD LATITUD---"
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="336,40"
+          Id="887c6b0c-2648-4f5a-bbc8-012590823af9"
+          TopLeft="60,60" />
+        <AnnotationLayout
+          Text="Cargar exel a la tabla GWIDEPUBICA"
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="220,40"
+          Id="1a9a6e22-7625-4f32-aeba-e1e634963c39"
+          TopLeft="316.69444444444,129.083333333332" />
+        <AnnotationLayout
+          Text="Ejecutar query para meter la&#xA;información dependencia long - lat"
+          ParentId="Package"
+          FontInfo="{assembly:Null}"
+          Size="215,56"
+          Id="bc789454-68c8-44b1-b873-af2492e95044"
+          TopLeft="356.97619047619,318.694444444444" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Data Flow Task 3_2">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="177,42"
+          Id="Package\Data Flow Task 3_2\OLE DB Destination"
+          TopLeft="570,320" />
+        <NodeLayout
+          Size="161,42"
+          Id="Package\Data Flow Task 3_2\Data Conversion"
+          TopLeft="373,201" />
+        <NodeLayout
+          Size="144,42"
+          Id="Package\Data Flow Task 3_2\Excel Source"
+          TopLeft="151,95" />
+        <EdgeLayout
+          Id="Package\Data Flow Task 3_2.Paths[Excel Source Output]"
+          TopLeft="223,137">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="230.5,64"
+              Start="0,0"
+              End="230.5,56.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28"
+                    Point2="0,32"
+                    Point3="4,32" />
+                  <mssgle:LineSegment
+                    End="226.5,32" />
+                  <mssgle:CubicBezierSegment
+                    Point1="226.5,32"
+                    Point2="230.5,32"
+                    Point3="230.5,36" />
+                  <mssgle:LineSegment
+                    End="230.5,56.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Data Flow Task 3_2.Paths[Data Conversion Output]"
+          TopLeft="453.5,243">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="205,77"
+              Start="0,0"
+              End="205,69.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,34.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,34.5"
+                    Point2="0,38.5"
+                    Point3="4,38.5" />
+                  <mssgle:LineSegment
+                    End="201,38.5" />
+                  <mssgle:CubicBezierSegment
+                    Point1="201,38.5"
+                    Point2="205,38.5"
+                    Point3="205,42.5" />
+                  <mssgle:LineSegment
+                    End="205,69.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Data Flow Task 3_2\Excel Source">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

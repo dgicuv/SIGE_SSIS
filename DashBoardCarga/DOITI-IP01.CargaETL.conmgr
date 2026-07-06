@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="DOITI-IP01.CargaETL"
+  DTS:DTSID="{1059AC45-20D3-49BE-AC28-13A15D60A430}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=SRVXADBDSD3;User ID=wnrSIGE;Initial Catalog=SIGE_DVLP;Provider=SQLNCLI11.1;Auto Translate=False;Application Name=SSIS-Package-{1059AC45-20D3-49BE-AC28-13A15D60A430}DOITI-IP01.CargaETL;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
